@@ -1,0 +1,22 @@
+; back out the filament for cutting
+    G0 E-20 F500 ; retract a bit, adjust this to tune waste
+    ; <<<< insert mechanical cutter code here! >>>>
+    ;<<< Start Of Tip Shaping - ADAPTED FOR FIRMWARE WITHOUT COLD EXTRUSION >>>
+    M109 R180; cool down to prevent swelling (This temperature is usually safe)
+    ; M302 S0 ; REMOVED - This command is ignored by your firmware and not needed with the new temperatures.
+    M106 S255
+    G0 E20 F1500 ;
+    G0 E-5 F500 ;
+    M109 R175; cool down to safe minimum temp (was 165)
+    G0 E5 F1500 ;
+    G0 E-1 F500 ;
+    M109 R175; cool down to safe minimum temp (was 155)
+    G0 E1 F1500 ;
+    G0 E-25 F500 ;
+    M109 R175; cool down to safe minimum temp (was 150)
+    G0 E24 F1500 ; last tip dip with a semi-cold tip
+    G0 E-24 ;
+    M109 R180; go back up in temp so we can move the extruder smoothly
+    G0 E-80 F500 ; back out of the extruder
+    G92 E0
+    M104 S[temperature];
