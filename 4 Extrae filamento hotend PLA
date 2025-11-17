@@ -1,0 +1,22 @@
+; --- Tip Shaping "Molde y Rompe" - Híbrido específico para PLA ---
+; Estrategia: 1) Moldear una forma en caliente, 2) Congelar, 3) Romper.
+
+G92 E0
+M109 S210           ; 1. Calentar a temperatura de impresión para purgar bien.
+
+; FASE 1: LIMPIEZA Y DESPRESURIZACIÓN COMPLETA
+G1 E8 F300          ; Purga para asegurar boquilla llena de material fresco.
+G1 E-4 F2400        ; Despresurización para eliminar presión residual.
+G4 P200             ; Pausa para estabilizar.
+
+; FASE 2: MOLDEO A TEMPERATURA INTERMEDIA (EL PASO CLAVE)
+M109 S175           ; 2. BAJAR y ESPERAR a 170°C. El PLA estará mullido como plastilina.
+G4 P500             ; Esta espera es CRUCIAL.
+G1 E3 F150          ; 3. Empujar SUAVEMENTE para formar un pequeño bulbo semi-sólido.
+G4 P400             ; Pausa para que el bulbo asiente y enfríe un poco dentro de la boquilla.
+
+; FASE 3: CONGELACIÓN Y CORTE SECO
+M104 S50            ; 4. Congelación brusca SIN ESPERAR. El bulbo se vuelve frágil como vidrio.
+G1 E-80 F2400       ; 5. EL TIRÓN SECO. A tu velocidad máxima, pero la longitud es corta.
+                    ; Esto parte el bulbo pre-moldeado, dejando una cara plana y cortada.
+; --- Fin ---

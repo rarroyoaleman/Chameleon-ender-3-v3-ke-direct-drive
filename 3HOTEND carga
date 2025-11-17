@@ -26,8 +26,7 @@ G0 X-3
 G4 P400
 
 G0 X3 F2000
-;G4 P4600
-G4 P4500
+G4 P4600
 G0 E25 F2300        ; <<<--- adjust this E value to tune extruder loading
 G0 X-3
 
@@ -37,8 +36,8 @@ G90                 ; move back to absolute mode
 M83                 ; but make sure the extruder stays in relative
 
 ; Reload filament all the way into extruder
-;G92 E0
-;G0 E75 F2000        ; <<<<<----------- EDIT THIS DISTANCE TO FINE TUNE THE FILAMENT LOADING TO STOP BLOBBING OR UNDEREXTRUSION
-;G92 E0
-;M83                 ; turn relative distances for the extruder
-;M109 S0
+G92 E0
+G0 E45 F2000        ; <<<<<----------- EDIT THIS DISTANCE TO FINE TUNE THE FILAMENT LOADING TO STOP BLOBBING OR UNDEREXTRUSION
+G92 E0
+M83                 ; turn relative distances for the extruder
+M109 S220
