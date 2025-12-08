@@ -13,21 +13,21 @@ M83                 ; ensure relative mode for extruder
 ; Load extruder #{next_extruder}
 M109 S220           ; calienta y espera a 220°C (ajusta según filamento)
 ; Ir al home
-G0 X3 F2000
-G4 P3000
-G0 X-3
+;G0 X3 F2000
+;G4 P3000
+;G0 X-3
 
-G4 P400
+;G4 P400
 ; filamento 0
-G0 X3 F2000
-G4 P500
-G0 X-3
+;G0 X3 F2000
+;G4 P500
+;G0 X-3
 
-G4 P400
+;G4 P400
 
 G0 X3 F2000
-G4 P4600
-G0 E25 F2300        ; <<<--- adjust this E value to tune extruder loading
+G4 P1800
+G0 E50 F2100        ; <<<--- adjust this E value to tune extruder loading
 G0 X-3
 
 G4 P400

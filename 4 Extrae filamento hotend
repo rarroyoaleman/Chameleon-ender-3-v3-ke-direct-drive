@@ -1,19 +1,15 @@
+; back out the filament for cutting
 G0 E-20 F500 ; retract a bit, adjust this to tune waste
-M109 R180; cool down to prevent swelling
+; <<<< insert mechanical cutter code here! >>>>
+;<<< Start Of Tip Shaping- Not Needed If You Have A 3DClippy Filament Cutter! >>>
+M109 S180; cool down to prevent swelling
+;M302 S0 ; enable cold extrusion
 M106 S255
-G0 E5 F1000 ;
-G0 E-5 F500 ;
-M109 R175; cool down to prevent swelling
-G0 E5 F1000 ;
+M109 R165; cool down to prevent swelling
+G0 E5 F1500 ;
 G0 E-1 F500 ;
-M109 R175; cool down to prevent swelling
-G0 E1 F1000 ;
-G0 E-25 F500 ;
-M109 R170; cool down to prevent swelling
-G0 E24 F1000 ; last tip dip with cold tip
-G0 E-24 ; last tip dip with cold tip
-M109 R180; ok... go back up in temp so we can move the extruder
+M109 S180; ok... go back up in temp so we can move the extruder
 G0 E-80 F500 ; back out of the extruder
 G92 E0
 ;M104 S[temperature];
-M104 S220;
+;M104 S220
